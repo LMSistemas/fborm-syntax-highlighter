@@ -1,0 +1,243 @@
+@map(ABREVIACAO)
+model abbreviation {
+  id: number @map(codigo_abr) @pk
+  word: string @map(palavra_abr)
+  abbreviation: string @map(abreviacao_abr)
+}
+
+@map(PAIS)
+model country {
+  id: number @map(codigo_pai) @pk
+  name: string @map(nome_pai)
+
+  states: state[]
+}
+
+@map(ESTADO)
+model state {
+  id: number @map(codigo_est) @pk
+  country_id: number @map(pais_est) @pk
+  country: country @relation(fields:[country_id], references:[id])
+  name: string @map(nome_est)
+  acronym: string @map(sigla_est) 
+  region?: number @map(regiao_est)
+  latitude?: string @map(latitude_est)
+  longitude?: string @map(longitude_est)    
+}
+
+@map(CIDADE)
+model city {
+  id: number @map(codigo_cid) @pk
+  country_id: number @map(pais_cid) @pk
+  country: country @relation(fields: [country_id], references: [id])
+
+  state_id: number @map(uf_cid) @pk
+  state: state @relation(fields: [state_id, country_id], references: [id,country_id])
+
+  name: string @map(nome_cid)
+
+  region_id?: number @map(cre_codigo_cid)
+  region_commercial_id?: number @map(cre_codigo_comercial_cid)
+  ibge_id?: string @map(codigo_ibge_cid)
+  latitude?: string @map(latitude_cid)
+  longitude?: string @map(longitude_cid)
+}
+
+@map(USUARIO)
+model user {
+  id: number @map(codigo_usu) @pk
+  name: string @map(nome_usu)
+  login: string @map(login_usu)
+  password: string @map(senha_usu)
+  user_type: string @map(tipo_usu)
+  is_active: string @map(ativo_usu)
+  email?: string @map(email_usu)
+  employee_id?: number @map(funcionario_usu)
+  employee_company_id?: number @map(empresa_funcionario_usu)
+  department_id?: number @map(setor_usu)
+  cost_alert: string @map(recebe_alerta_custo_usu)
+  can_edit_invoice_seller: string @map(alterar_vendedor_nfe_usu) @default("S")
+  shipment_alert?: string @map(recebe_alerta_embarque) @default("N")
+  production_alert?: string @map(recebe_alerta_producao_usu) @default("N")
+  sales_company_id?: number @map(ven_empresa_usu)
+  sales_code?: number @map(ven_codigo_usu)
+  show_news?: string @map(novidade_usu) @default("N")
+  uploads_files_to_site?: string @map(envia_arquivo_site_usu)
+  currency_info?: string @map(informata_moeda_usu)
+  commercial_code_id?: number @map(cre_codigo_comercial_usu)  
+  ast_code_id?: number @map(ast_codigo_usu)
+  quote_email_subject?: string @map(email_cotacao_assunto_usu)
+  quote_email_body?: string @map(email_cotacao_corpo_usu)
+  uses_department?: string @map(utilizar_setor_usu) @default("N")
+  set_company_id?: number @map(set_empresa_usu)
+  set_code_id?: number @map(set_codigo_usu)
+  can_move_department: string @map(movimenta_setor_usu) @default("N")
+  client_order_alert?: string @map(receber_pede_cliente_usu) @default("N")
+  quotation_review_access: string @map(acesso_conferencia_cotacao_usu) @default("N")
+  show_grid_total?: string @map(mostra_somatorio_grid_usu) @default("S")
+  notification_ast_code?: number @map(ast_codigo_not_usu)
+  can_edit_coefficient?: string @map(ver_editar_coeficiente_usu) @default("N")  
+  resolve_purchase_discrepancy?: string @map(concilia_compra_divergencia_usu) @default("N")
+  show_order_profit_margin?: string @map(mostra_lucro_comissao_ped_usu) @default("S")
+  quote_email_code_id?: number @map(ema_cotacao_codigo_usu)
+  extension?: string @map(ramal_usu)
+  phone?: string @map(telefone_usu)
+  mobile?: string @map(celular_usu)
+  mobile_order_alert?: string @map(recebe_alerta_pedido_mobile_usu) @default("N")
+  purchase_approval_alert?: string @map(recebe_alerta_aprovar_oc_usu) @default("N")
+  schedule_alert?: string @map(recebe_alerta_agenda_conf_usu) @default("N")
+  generate_op_after_order?: string @map(gera_op_apos_salvar_pedido_usu) @default("S")
+  is_designer?: string @map(desenhista_usu) @default("N")
+  responsible_unit_id?: number @map(unr_codigo_usu)
+  email_notice_response?: string @map(email_aviso_rcb_resposta_usu)
+}
+
+@map(EMPRESA)
+model company {
+  id: number @map(codigo_emp) @pk
+  legal_name: string @map(razao_social_emp)
+  trade_name: string @map(fantasia_emp)
+  nickname: string @map(apelido_emp)
+  cnpj: string @map(cnpj_emp)
+  state_registration: string @map(ie_emp)
+  state_registration_st?: string @map(ie_st_emp)
+  municipal_registration?: string @map(im_emp)
+  country_id: number @map(pais_emp)
+  city_id: number @map(cidade_emp)
+  zip_code: string @map(cep_emp)
+  street: string @map(logradouro_emp)
+  number?: number @map(numero_emp)
+  additional_info?: string @map(complemento_emp)
+  district: string @map(bairro_emp)
+  phone1: string @map(fone1_emp)
+  phone2?: string @map(fone2_emp)
+  fax?: string @map(fax_emp)
+  email?: string @map(email_emp)
+  website?: string @map(url_emp)
+  logo?: string @map(logo_emp)
+  active: string @map(ativo_emp)
+  month?: number @map(mes_emp)
+  year?: number @map(ano_emp)
+  rntrc?: string @map(rntrc_emp)
+  operational_cost: number @map(custo_operacional_emp) @default(0)
+  uses_currency?: string @map(usa_moeda_emp)
+  nfe_issuance_process?: number @map(processo_emissao_nfe_emp) @default(0)
+  transport_type?: number @map(tipo_transporte_emp)
+  purchase_order_note?: string @map(observacao_ordem_compra_emp)
+  billing_email?: string @map(email_site_boleto_emp)
+  is_represented: string @map(representada_emp) @default("N")
+  pis?: number @map(pis_emp)
+  cofins?: number @map(cofins_emp)
+  irrf?: number @map(irrf_emp)
+  withholds_irrf?: number @map(irrf_retem_emp)
+  email_logo?: string @map(logo_email_emp)
+  check_pending_debts: string @map(verificar_debitos_pendentes_emp) @default("N")
+}
+
+
+@map(USUARIO_ENDPOINT)
+model usuario_endpoint {
+  id: number @map(id_uept) @pk
+  id_usuario: number  @map(usu_codigo_uept) @pk
+  id_empresa: number @map(emp_codigo_uept) @pk
+  id_endpoint: number @map(ept_id_uept) @pk
+  permissao_get: string @map(get_uept)
+  permissao_post: string @map(post_uept)
+  permissao_patch: string @map(patch_uept)
+  permissao_delete: string @map(delete_uept)
+}
+
+@map("GRUPO")
+model group {
+  company_id: number @map("empresa_gru") @pk
+  id: number @map("codigo_gru") @pk
+  updated_at?: date @map("data_hora_alteracao_gru")
+  name: string @map("nome_gru")
+  ncm?: string @map("ncm_gru")
+  export_to_site: string @default("N") @map("exportar_site_gru")
+  export_to_mobile: string @default("N") @map("exportar_mobile_gru")
+  reference?: string @map("referencia_gru")
+  min_profit_margin?: number @map("margem_minima_lucro_gru")
+  sync_product: string @default("N") @map("sincroniza_produto_gru")
+  is_active: string @default("S") @map("ativo_gru")
+  integration?: string @map("integracao_gru")
+  integration_id?: string @map("id_integracao_gru")
+}
+
+@map("CLIENTE")
+model client {
+  company_id: number @map("empresa_cli") @pk
+  id: number @map("codigo_cli") @pk
+  legal_name: string @map("razao_social_cli")
+  trade_name?: string @map("fantasia_cli")
+  active: string @map("ativo_cli") @default("S")
+  reason?: string @map("motivo_cli")
+  registration_date: date @map("data_cli") @default(now())
+  contact_name?: string @map("contato_cli")
+  contact_phone?: string @map("fone_contato_cli")
+  phone1?: string @map("fone1_cli")
+  phone2?: string @map("fone2_cli")
+  fax?: string @map("fax_cli")
+  email?: string @map("email_cli")
+  email_nfe?: string @map("email_nfe_cli")
+  email_financial?: string @map("email_financeiro_cli")
+  email_commercial?: string @map("email_comercial_cli")
+  website?: string @map("url_cli")
+  country_id?: number @map("pais_cli")
+  city_id?: number @map("cidade_cli")
+  zip_code?: string @map("cep_cli")
+  street?: string @map("logradouro_cli")
+  number?: number @map("numero_cli")
+  additional_info?: string @map("complemento_cli")
+  district?: string @map("bairro_cli")
+  entity_type: string @map("tipo_cli")
+  cpf_cnpj?: string @map("cnpj_cpf_cli")
+  cpf_cnpj_clean?: string @map("cnpj_cpf_limpo_cli")
+  cpf_cnpj_group?: string @map("cnpj_cpf_grupo_cli")
+  rg_ie?: string @map("ie_rg_cli")
+  state_registration?: string @map("isuf_cli")
+  icms_taxpayer: string @map("contribuinte_icms_cli") @default("S")
+  delivery_country_id?: number @map("pais_ent_cli")
+  delivery_city_id?: number @map("cidade_ent_cli")
+  delivery_zip_code?: string @map("cep_ent_cli")
+  delivery_street?: string @map("logradouro_ent_cli")
+  delivery_number?: number @map("numero_ent_cli")
+  delivery_additional_info?: string @map("complemento_ent_cli")
+  delivery_district?: string @map("bairro_ent_cli")
+  delivery_type: string @map("tipo_ent_cli")
+  delivery_cpf_cnpj?: string @map("cnpj_cpf_ent_cli")
+  delivery_rg_ie?: string @map("ie_rg_ent_cli")
+  financial_country_id?: number @map("pais_cob_cli")
+  financial_city_id?: number @map("cidade_cob_cli")
+  financial_zip_code?: string @map("cep_cob_cli")
+  financial_street?: string @map("logradouro_cob_cli")
+  financial_number?: number @map("numero_cob_cli")
+  financial_additional_info?: string @map("complemento_cob_cli")
+  financial_district?: string @map("bairro_cob_cli")
+  financial_type: string @map("tipo_cob_cli")
+  financial_cpf_cnpj?: string @map("cnpj_cpf_cob_cli")
+  financial_rg_ie?: string @map("ie_rg_cob_cli")
+  issqn: string @map("issqn_cli") @default("N")
+  associated: string @map("associacao_cli") @default("N")
+  palletized: string @map("paletizado_cli") @default("N")
+  blocked: string @map("bloqueado_cli") @default("N")
+  representative: string @map("representante_cli") @default("N")
+  only_cash: string @map("somente_avista_cli") @default("N")
+  boleto: string @map("boleto_cli") @default("N")
+  obs_material?: string @map("observacao_material_cli")
+  credit_analysis?: string @map("analise_credito_cli")
+  fiscal_notes?: string @map("adicionais_fiscal_cli")
+  email_certificate?: string @map("email_certificado_cli")
+  email_financial_obs?: string @map("observacao_financeiro_cli")
+  important_obs?: string @map("observacao_importante_cli")
+  nfe_presence_indicator: number @map("indicador_presenca_nfe_cli") @default(9)
+  freight_type_id?: number @map("tipo_frete_cli")
+  crt: number @map("crt_cli") @default(3)
+  block_freight_type: string @map("bloquear_tipo_frete_cli") @default("N")
+  inactivation_date?: date @map("data_inativacao_cli")
+  inactivation_time?: string @map("hora_inativacao_cli")
+  country: country @relation(fields: [country_id], references: [id])
+  city: city @relation(fields: [city_id], references: [id])
+  company: company @relation(fields: [company_id], references: [id])
+}
+

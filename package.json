@@ -1,0 +1,48 @@
+{
+  "name": "fborm-syntax-highlighter",
+  "displayName": "FBORM Syntax Highlighter",
+  "description": "Syntax highlighting support for FBORM (Firebird ORM) schema files",
+  "version": "0.1.0",
+  "publisher": "NickolasdeLucaAlberton",
+  "author": "Nickolas de Luca Alberton",
+  "license": "MIT",
+  "keywords": [
+    "fborm",
+    "firebird",
+    "orm",
+    "syntax",
+    "highlighting",
+    "schema"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LMSistemas/fborm-syntax-highlighter.git"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fborm",
+        "aliases": [
+          "FBORM"
+        ],
+        "extensions": [
+          ".fborm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fborm",
+        "scopeName": "source.fborm",
+        "path": "./syntaxes/sql.tmLanguage.json"
+      }
+    ]
+  }
+}
